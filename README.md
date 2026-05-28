@@ -19,7 +19,7 @@
   </tr>
 </table>
 
-As of May 2026 there are a multitude of video generation models out there, with a variety of capabilities in both the open source and commerical setting. In the project we try to understand the generation capacity of such models and build a light evaluation framework on top. Concretely we will build a minimal end-to-end system that generates a short 5 second video of: "A model walking in sneakers, with a provided logo and a distinct visual style (e.g., 90s VHS commercial aesthetic)." We **strongly recommend** the user to read through the [Report](/docs/Report.md), as it covers the system in detail and which models we use for generation and evaluation.
+As of May 2026 there are a multitude of video generation models out there, with a variety of capabilities in both the open source and Commercial setting. In the project we try to understand the generation capacity of such models and build a light evaluation framework on top. Concretely we will build a minimal end-to-end system that generates a short 5 second video of: "A model walking in sneakers, with a provided logo and a distinct visual style (e.g., 90s VHS commercial aesthetic)." We **strongly recommend** the user to read through the [Report](/docs/Report.md), as it covers the system in detail and which models we use for generation and evaluation.
 
 ## TLDR System Overview
 |System Design|
@@ -28,7 +28,7 @@ As of May 2026 there are a multitude of video generation models out there, with 
 
 - **User Input**: We want to create a 90s VHS commercial aesthetic video of model walking with sneakers with a specific [Nike logo](https://about.nike.com/en/newsroom/collections/nike-inc-logos) and evaluate how good the generation is, particularly on the axis of logo preservation.
 - **Stage 1: Key Frame Generation**: We use [OpenAI's gpt-image-2](https://developers.openai.com/api/docs/guides/image-generation) a SOTA closed source image generation model, to first create a reference product image from the logo, and then reference subject keyframes from the reference product image.
-- **Stage 2: Video Generation**: We use [LTX-2.3](https://github.com/Lightricks/LTX-2/tree/main) an open source video generation model and condition the generation based on the reference keyframes and asthetic prompt.
+- **Stage 2: Video Generation**: We use [LTX-2.3](https://github.com/Lightricks/LTX-2/tree/main) an open source video generation model and condition the generation based on the reference keyframes and aesthetic prompt.
 - **Evaluation**: We derive a similarity score metric using [SAPIENS 2](https://github.com/facebookresearch/sapiens2) and [DINO V2](https://github.com/facebookresearch/dinov2) to assess frame level visual quality.
 
 ## Code Setup
@@ -117,7 +117,7 @@ hf download facebook/sapiens2-seg-1b sapiens2_1b_seg.safetensors \
 ## Running Code
 
 ### Terminal Setup
-For convenience we recommend opening 3 terminal shells connected to the same machine since each shell will require a different virtual environment to run the differnt stages and models.
+For convenience we recommend opening 3 terminal shells connected to the same machine since each shell will require a different virtual environment to run the different stages and models.
 
 1. Image Generation Terminal
 ```
@@ -144,7 +144,7 @@ uv pip install -e .
 ```
 
 ### Run
-Now we can run each stage, these happen in sequence and we must wait for one process to complete before running the next one. The data flow happens in and out of the `/inference` folder which at the begining contains sample logos.
+Now we can run each stage, these happen in sequence and we must wait for one process to complete before running the next one. The data flow happens in and out of the `/inference` folder which at the beginning contains sample logos.
 
 1. Stage 1: Keyframe Generation
 ```
@@ -220,4 +220,4 @@ inference/
 ```
 
 
-*Note* There are mulitple ways to pipeline and orchestrate the generation and evaluation process using shell scripts so that mulitple enviornments aren't needed, however this an easy task for any coding LLM and for now we only provide a minimal example.
+*Note* There are multiple ways to pipeline and orchestrate the generation and evaluation process using shell scripts so that multiple environments aren't needed, however this an easy task for any coding LLM and for now we only provide a minimal example.
