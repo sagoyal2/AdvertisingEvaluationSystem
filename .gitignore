@@ -1,0 +1,15 @@
+/home/ubuntu/DemoAdvertisingEvaluationSystem/models/LTX-2/*
+/home/ubuntu/DemoAdvertisingEvaluationSystem/models/sapiens2/*
+*.pt
+
+__pycache__/
+*.pyc
+.env
+venv/
+wandb/
+checkpoints/
+outputs/
+*.ckpt
+*.pt
+*.pth
+.DS_Store
